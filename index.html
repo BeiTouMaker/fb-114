@@ -520,5 +520,21 @@ loadMoreBtn.addEventListener('click', () => {
 renderFilterTags();
 renderPosts();
 </script>
+  <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cleanPhotos = () => {
+      document.querySelectorAll(".post-title, .post-body").forEach(el => {
+        // 清除開頭連續出現的「相片」與空白
+        el.textContent = el.textContent.replace(/^(\s*相片\s*)+/g, "").trim();
+      });
+    };
+    cleanPhotos();
+    // 若頁面有即時搜尋或分類篩選重新渲染，也自動再清一次
+    const container = document.getElementById("postsContainer");
+    if (container) {
+      new MutationObserver(cleanPhotos).observe(container, { childList: true });
+    }
+  });
+</script>
 </body>
 </html>
