@@ -515,7 +515,7 @@ for (let i = POSTS.length - 1; i >= 0; i--) {
   const p = POSTS[i];
   const t = p.title || p.header || '';
   const hasMedia = p.media && p.media.length > 0;
-  const isSharePost = /分享了\s*\d*\s*(則貼文|條連結)/.test(t);
+  const isSharePost = /(分享了\s*\d*\s*(則貼文|條連結)|更新了近況)/.test(t);
   if (isSharePost && !hasMedia) {
     POSTS.splice(i, 1);
   }
