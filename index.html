@@ -510,13 +510,17 @@ loadMoreBtn.addEventListener('click', () => {
   visibleCount += PAGE_SIZE;
   renderPosts();
 });
-// 1. 先過濾掉沒有照片的「純分享貼文 / 純分享連結」
+// 1. 先過濾掉沒有照片的「純分享 / 更新近況 / 純更新時間 / 純網址」貼文
 for (let i = POSTS.length - 1; i >= 0; i--) {
   const p = POSTS[i];
-  const t = p.title || p.header || '';
+  const t = (p.title || p.header || '').trim();
   const hasMedia = p.media && p.media.length > 0;
-  const isSharePost = /(分享了\s*\d*\s*(則貼文|條連結)|更新了近況)/.test(t);
-  if (isSharePost && !hasMedia) {
+  const isJunkPost =
+    /(分享了\s*\d*\s*(則貼文|條連結)|更新了近況)/.test(t) ||
+    /^已在\s*.*\s*更新/.test(t) ||
+    /^https?:\/\//i.test(t);
+
+  if (isJunkPost && !hasMedia) {
     POSTS.splice(i, 1);
   }
 }
