@@ -450,7 +450,6 @@ function renderPosts() {
     return `
       <article class="post-card">
         <div class="post-meta">
-          <span class="badge" data-cat="${escapeHtml(p.category)}">${escapeHtml(p.category)}</span>
           <span class="post-date">${escapeHtml(p.date)}</span>
         </div>
         <h2 class="post-title">${escapeHtml(p.title)}</h2>
@@ -525,7 +524,7 @@ for (let i = POSTS.length - 1; i >= 0; i--) {
   }
 }
 
-renderFilterTags();
+//renderFilterTags();
 renderPosts();
 </script>
   <script>
